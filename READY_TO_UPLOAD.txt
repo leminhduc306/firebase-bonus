@@ -1,0 +1,42 @@
+✅ FIREBASE AUTH + FCM - READY TO UPLOAD SNACK
+==============================================
+
+FILES CAN UPLOAD LEN SNACK:
+---------------------------
+✅ App.js                    (Main entry point)
+✅ firebaseConfig.js         (Firebase 8.8.1 config)
+✅ package.json             (Dependencies)
+✅ app.json                 (Expo config)
+✅ screens/LoginScreen.js
+✅ screens/RegisterScreen.js  
+✅ screens/ProfileScreen.js
+
+QUAN TRONG:
+-----------
+- Entry point: App.js (KHONG can index.js)
+- Firebase version: 8.8.1 (legacy - hoat dong tot tren Snack)
+- AsyncStorage: Da them vao dependencies
+
+FIREBASE CONSOLE SETUP:
+-----------------------
+https://console.firebase.google.com/project/fir-duclm
+
+1. Authentication > Enable Email/Password
+2. Firestore Database > Create database (test mode)
+3. Done!
+
+UPLOAD LEN SNACK:
+-----------------
+1. Vao https://snack.expo.dev
+2. Upload cac files tren
+3. Chay ngay!
+
+TINH NANG:
+----------
+✅ Login/Register
+✅ Update profile (email, phone, password, address)  
+✅ FCM Push Notifications
+✅ Test notification
+
+XONG! 🎉
+

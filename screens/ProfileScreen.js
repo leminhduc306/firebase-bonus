@@ -161,23 +161,26 @@ export default function ProfileScreen() {
         onChangeText={setPassword}
       />
       
-      <Button 
-        title={loading ? 'Đang cập nhật...' : 'Cập nhật thông tin'} 
-        onPress={handleUpdate}
-        disabled={loading}
-      />
-      <View style={{ height: 10 }} />
+      <View style={{ marginTop: 10 }}>
+        <Button 
+          title={loading ? 'Đang cập nhật...' : 'Cập nhật thông tin'} 
+          onPress={handleUpdate}
+          disabled={loading}
+        />
+      </View>
+      <View style={{ height: 15 }} />
       <Button 
         title="Test Notification" 
         onPress={handleTestNotification}
         color="#17a2b8"
       />
-      <View style={{ height: 10 }} />
+      <View style={{ height: 15 }} />
       <Button 
         title="Đăng xuất" 
         onPress={handleLogout}
         color="#dc3545"
       />
+      <View style={{ height: 30 }} />
     </ScrollView>
   );
 }
@@ -186,6 +189,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 20,
+    paddingBottom: 40,
     backgroundColor: '#fff',
   },
   title: {
