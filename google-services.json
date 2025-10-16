@@ -1,0 +1,41 @@
+{
+  "project_info": {
+    "project_number": "258641491735",
+    "firebase_url": "https://fir-duclm-default-rtdb.firebaseio.com",
+    "project_id": "fir-duclm",
+    "storage_bucket": "fir-duclm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:258641491735:android:ce12add6022750b96a6952",
+        "android_client_info": {
+          "package_name": "com.project.firebase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "258641491735-xxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB412W6L0wiGb7grNdttAlnnsQiUwAMmZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "258641491735-xxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+

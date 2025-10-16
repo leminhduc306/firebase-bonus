@@ -1,0 +1,36 @@
+FIREBASE AUTH + FCM PUSH NOTIFICATIONS
+======================================
+
+DA HOAN THANH:
+✅ Firebase Authentication (Email/Password)
+✅ Dang nhap + Dang ky
+✅ Quan ly thong tin nguoi dung (Email, SDT, Mat khau, Dia chi)
+✅ FCM Push Notifications
+✅ Test notification trong app
+
+FIREBASE CONFIG:
+- Project: fir-duclm
+- API Key: AIzaSyB412W6L0wiGb7grNdttAlnnsQiUwAMmZI
+
+CACH CHAY:
+1. npm install
+2. npm start
+3. Scan QR code bang Expo Go
+
+TRUOC KHI CHAY - BAT BUOC:
+Vao Firebase Console: https://console.firebase.google.com/project/fir-duclm
+1. Authentication > Enable Email/Password
+2. Firestore Database > Create database
+3. Cloud Messaging > Tu dong co
+
+CACH SU DUNG:
+1. Tao tai khoan moi (Register)
+2. Dang nhap
+3. Cap nhat thong tin trong Profile
+4. Test notification
+
+LINK NOP BAI:
+- Snack: https://snack.expo.dev/@username/project
+- GitHub: Upload code len GitHub
+- EAS: eas build --platform android
+
