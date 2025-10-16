@@ -1,9 +1,6 @@
-import { initializeApp, getApps } from 'firebase/app';
-import { getAuth, initializeAuth, getReactNativePersistence } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import firebase from "firebase";
 
-export const firebaseConfig = {
+const firebaseConfig = {
   apiKey: 'AIzaSyB412W6L0wiGb7grNdttAlnnsQiUwAMmZI',
   authDomain: 'fir-duclm.firebaseapp.com',
   projectId: 'fir-duclm',
@@ -13,34 +10,11 @@ export const firebaseConfig = {
   measurementId: 'G-TXKTQQGRJL',
 };
 
-let app;
-let auth;
-let db;
-
-export function getFirebaseApp() {
-  if (!app) {
-    app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-  }
-  return app;
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
 
-export function getFirebaseAuth() {
-  if (!auth) {
-    try {
-      auth = initializeAuth(getFirebaseApp(), {
-        persistence: getReactNativePersistence(AsyncStorage),
-      });
-    } catch (e) {
-      auth = getAuth(getFirebaseApp());
-    }
-  }
-  return auth;
-}
+export const auth = firebase.auth();
+export const db = firebase.firestore();
 
-export function getFirebaseDb() {
-  if (!db) {
-    db = getFirestore(getFirebaseApp());
-  }
-  return db;
-}
-
+export default firebase;

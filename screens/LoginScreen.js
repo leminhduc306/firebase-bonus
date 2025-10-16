@@ -1,35 +1,22 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button, StyleSheet, Text, Alert } from 'react-native';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { getFirebaseAuth } from '../firebaseConfig';
+import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { auth } from '../firebaseConfig';
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const onLogin = async () => {
+  const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert('Validation', 'Please enter email and password');
+      Alert.alert('Lỗi', 'Vui lòng nhập email và mật khẩu');
       return;
     }
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(getFirebaseAuth(), email.trim(), password);
+      await auth.signInWithEmailAndPassword(email, password);
     } catch (e) {
-      let errorMessage = 'Login failed';
-      if (e.code === 'auth/invalid-email') {
-        errorMessage = 'Invalid email format';
-      } else if (e.code === 'auth/user-not-found') {
-        errorMessage = 'Email not registered';
-      } else if (e.code === 'auth/wrong-password') {
-        errorMessage = 'Incorrect password';
-      } else if (e.code === 'auth/invalid-credential') {
-        errorMessage = 'Invalid email or password';
-      } else if (e.code === 'auth/too-many-requests') {
-        errorMessage = 'Too many attempts. Try again later';
-      }
-      Alert.alert('Login Failed', errorMessage);
+      Alert.alert('Lỗi đăng nhập', e.message || e.toString());
     } finally {
       setLoading(false);
     }
@@ -37,25 +24,33 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+      <Text style={styles.title}>Đăng nhập</Text>
       <TextInput
         style={styles.input}
-        autoCapitalize="none"
-        keyboardType="email-address"
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
+        autoCapitalize="none"
+        keyboardType="email-address"
       />
       <TextInput
         style={styles.input}
+        placeholder="Mật khẩu"
         secureTextEntry
-        placeholder="Password"
         value={password}
         onChangeText={setPassword}
       />
-      <Button title={loading ? 'Logging in...' : 'Login'} onPress={onLogin} disabled={loading} />
-      <View style={{ height: 16 }} />
-      <Button title="Create an account" onPress={() => navigation.navigate('Register')} />
+      <Button 
+        title={loading ? 'Đang đăng nhập...' : 'Đăng nhập'} 
+        onPress={handleLogin} 
+        disabled={loading}
+      />
+      <View style={{ height: 10 }} />
+      <Button 
+        title="Chưa có tài khoản? Đăng ký" 
+        onPress={() => navigation.navigate('Register')}
+        color="#28a745"
+      />
     </View>
   );
 }
@@ -63,23 +58,22 @@ export default function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
     justifyContent: 'center',
+    padding: 20,
     backgroundColor: '#fff',
   },
   title: {
-    fontSize: 28,
-    marginBottom: 24,
+    fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
-    color: '#333',
+    marginBottom: 20,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
+    borderColor: '#ccc',
     padding: 12,
-    marginBottom: 12,
+    marginVertical: 8,
+    borderRadius: 5,
     fontSize: 16,
   },
 });

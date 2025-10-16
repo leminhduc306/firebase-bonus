@@ -1,69 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { onAuthStateChanged } from 'firebase/auth';
-import { StyleSheet, View, ActivityIndicator, Alert } from 'react-native';
-import * as Notifications from 'expo-notifications';
+import { createStackNavigator } from '@react-navigation/stack';
+import { auth } from './firebaseConfig';
 import LoginScreen from './screens/LoginScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import ProfileScreen from './screens/ProfileScreen';
-import { getFirebaseAuth } from './firebaseConfig';
-import { registerForPushNotificationsAsync } from './utils/notifications';
-import { saveUserPushToken } from './utils/savePushToken';
 
-const Stack = createNativeStackNavigator();
-
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
+const Stack = createStackNavigator();
 
 export default function App() {
   const [initializing, setInitializing] = useState(true);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(getFirebaseAuth(), async (u) => {
+    const unsubscribe = auth.onAuthStateChanged((u) => {
       setUser(u);
-      setInitializing(false);
-      if (u) {
-        try {
-          const token = await registerForPushNotificationsAsync();
-          if (token) {
-            await saveUserPushToken({ uid: u.uid, expoPushToken: token });
-            console.log('Token saved successfully');
-          }
-        } catch (error) {
-          console.error('Error registering notifications:', error);
-        }
-      }
+      if (initializing) setInitializing(false);
     });
     return unsubscribe;
   }, []);
 
-  useEffect(() => {
-    const receivedSub = Notifications.addNotificationReceivedListener((notification) => {
-      const { title, body } = notification.request.content;
-      Alert.alert(title || 'Notification', body || 'You have a new notification');
-    });
-
-    const responseSub = Notifications.addNotificationResponseReceivedListener((response) => {
-      const data = response.notification.request.content.data || {};
-      console.log('Notification tapped:', data);
-    });
-
-    return () => {
-      receivedSub.remove();
-      responseSub.remove();
-    };
-  }, []);
-
   if (initializing) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={styles.loading}>
         <ActivityIndicator size="large" color="#0000ff" />
       </View>
     );
@@ -76,19 +36,19 @@ export default function App() {
           <Stack.Screen 
             name="Profile" 
             component={ProfileScreen}
-            options={{ title: 'My Profile' }}
+            options={{ title: 'Thông tin người dùng' }}
           />
         ) : (
           <>
             <Stack.Screen 
               name="Login" 
               component={LoginScreen}
-              options={{ title: 'Login' }}
+              options={{ title: 'Đăng nhập' }}
             />
             <Stack.Screen 
               name="Register" 
               component={RegisterScreen}
-              options={{ title: 'Create Account' }}
+              options={{ title: 'Đăng ký' }}
             />
           </>
         )}
@@ -98,7 +58,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
+  loading: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
